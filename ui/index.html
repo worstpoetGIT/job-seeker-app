@@ -195,6 +195,20 @@ html.app .fhead .usage{top:8px}
 html.app .fpage .back,html.app .page .back{position:absolute;left:16px;top:8px}
 html.app .scr{padding-top:14px}
 html.app #a2hs{display:none!important}
+/* Dynamic Island: everything starts below the safe area (same approach as dollar-q / yum-yum) */
+html.app{--st:calc(max(50px,env(safe-area-inset-top,0px)) + 10px)}
+html.app .scr{padding-top:var(--st)}
+html.app .fhead,html.app .fpage>.fhead{padding-top:6px}
+html.app .fhead .usage{top:var(--st)}
+html.app #home .fhead .usage{top:0}
+html.app .fpage>.fhead{padding-top:calc(var(--st) + 56px)}
+html.app .fpage .fhead .usage{top:var(--st)}
+html.app .fpage .back,html.app .page .back{top:var(--st)}
+html.app .apage{padding-top:calc(var(--st) + 56px)}
+html.app .apage::before{height:calc(var(--st) + 52px)}
+html.app .apage .fhead .back{top:var(--st)}
+html.app .apage .fhead .usage{top:var(--st)}
+html.app .vbar{padding-top:var(--st)}
 </style></head><script>if(window.navigator.standalone||matchMedia("(display-mode: standalone)").matches||matchMedia("(display-mode: fullscreen)").matches)document.documentElement.classList.add("sa")</script><body>
 <div class="phone" id="app"><div class="demo" id="demo">DEMO · made-up companies</div>
  <div class="scr" id="home">
