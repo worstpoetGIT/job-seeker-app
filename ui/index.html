@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><link rel="manifest" href="/manifest.json"><link rel="apple-touch-icon" href="/icon.png"><style>html,body,*{touch-action:manipulation;-webkit-text-size-adjust:100%}</style>
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#000000"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>Job Seeker</title>
 <style>
 /* Palette from the user's Pinterest board "Designs Colors" */
@@ -174,7 +174,7 @@ h1{font-weight:700;font-size:50px;line-height:.96;letter-spacing:-.04em}
 </div>
 <script>
 const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const CATS=['Software Engineering','Cybersecurity','IT Support','Research & PhD'],COUNTRIES=['Ireland','UK','Netherlands','Finland','India','Remote (Europe)','Shared links'],LBL={g:'Likely',a:'50/50',r:'Long shot'},COL={g:'var(--green)',a:'var(--shine)',r:'var(--scarlet)'};
+const CATS=['Software Engineering','Cybersecurity','IT Support','Research & PhD'],COUNTRIES=['Ireland','UK','Finland','India','Remote (Europe)','Shared links'],LBL={g:'Likely',a:'50/50',r:'Long shot'},COL={g:'var(--green)',a:'var(--shine)',r:'var(--scarlet)'};
 const SVG={code:'<path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/>',shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>',head:'<path d="M4 14v-2a8 8 0 0116 0v2M4 14h3v5H4zM17 14h3v5h-3z"/>',flask:'<path d="M9 3h6M10 3v6l-5 9a2 2 0 002 3h10a2 2 0 002-3l-5-9V3"/>',arrow:'<path d="M7 17L17 7M9 7h8v8"/>',phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/>'};
 const ICON={'Software Engineering':'code','Cybersecurity':'shield','IT Support':'head','Research & PhD':'flask'};
 const svg=n=>`<svg viewBox="0 0 24 24">${SVG[n]}</svg>`;
