@@ -15,3 +15,7 @@ grep -q MainViewController "$APP/Base.lproj/Main.storyboard" && echo "storyboard
 /usr/libexec/PlistBuddy -c "Add :UISupportedInterfaceOrientations array" -c "Add :UISupportedInterfaceOrientations:0 string UIInterfaceOrientationPortrait" "$APP/Info.plist"
 /usr/libexec/PlistBuddy -c "Delete :UISupportedInterfaceOrientations~ipad" "$APP/Info.plist" 2>/dev/null
 /usr/libexec/PlistBuddy -c "Add :UISupportedInterfaceOrientations~ipad array" -c "Add :UISupportedInterfaceOrientations~ipad:0 string UIInterfaceOrientationPortrait" "$APP/Info.plist"
+# App icon (single 1024 px image, no transparency)
+ICONSET="$APP/Assets.xcassets/AppIcon.appiconset"
+cp native/AppIcon-1024.png "$ICONSET/AppIcon-512@2x.png"
+ls "$ICONSET"
