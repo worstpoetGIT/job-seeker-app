@@ -1,0 +1,11 @@
+{
+  "appId": "com.srikar.jobseeker",
+  "appName": "Job Seeker",
+  "webDir": "www",
+  "backgroundColor": "#000000",
+  "ios": { "contentInset": "never", "backgroundColor": "#000000", "preferredContentMode": "mobile" },
+  "plugins": {
+    "StatusBar": { "overlaysWebView": true, "style": "DARK", "backgroundColor": "#000000" },
+    "Keyboard": { "resize": "none" }
+  }
+}

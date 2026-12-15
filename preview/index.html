@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Job Seeker</title>
+<style>
+  :root{
+    --bg:#efefef; --ink:#0b0b0b; --mute:#8a8a8e; --sheet:#fff;
+    --green:#a8e63a; --amber:#ffc53d; --red:#ff6b6b; --blue:#1f6feb;
+    --ease:cubic-bezier(.32,.72,0,1);
+  }
+  *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%}
+  body{font-family:-apple-system,"SF Pro Display","Helvetica Neue",Inter,Arial,sans-serif;color:var(--ink);background:#d9dde3;display:flex;justify-content:center;align-items:center}
+  .phone{width:390px;height:844px;max-height:100vh;background:var(--bg);overflow:hidden;position:relative;border-radius:44px;box-shadow:0 30px 80px rgba(0,0,0,.25)}
+  @media (max-width:430px){.phone{width:100vw;height:100vh;border-radius:0;box-shadow:none}}
+  .top{padding:56px 22px 0}
+  h1{font-size:68px;line-height:.9;letter-spacing:-.055em;font-weight:800}
+  .sub{margin-top:10px;font-size:19px;font-weight:600;letter-spacing:-.02em}
+  .avatar{position:absolute;right:22px;top:112px;width:54px;height:54px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:700;font-size:20px;letter-spacing:-.02em}
+  .timeline{margin:16px 0 0 -22px;padding:0 22px;display:flex;gap:0;overflow-x:auto;scrollbar-width:none;height:96px;position:relative}
+  .timeline::-webkit-scrollbar{display:none}
+  .slot{flex:0 0 92px;border-left:1px dashed #c9c9cc;padding-left:6px;font-size:11px;color:var(--mute);position:relative}
+  .slot.now{color:var(--ink)}
+  .slot.now span{background:var(--green);padding:2px 7px;border-radius:9px;font-weight:700}
+  .chip{position:absolute;left:6px;white-space:nowrap;background:#fff;border-radius:18px;padding:7px 12px 7px 8px;display:flex;gap:7px;align-items:center;font-size:12px;font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+  .chip i{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:10px;color:#fff;font-weight:800}
+  .chip small{display:block;color:var(--mute);font-weight:500;font-size:10.5px}
+  .sheet{position:absolute;left:0;right:0;bottom:0;top:318px;background:var(--sheet);border-radius:34px 34px 0 0;box-shadow:0 -6px 30px rgba(0,0,0,.05);display:flex;flex-direction:column}
+  .tabs{display:flex;gap:6px;padding:16px 18px 6px}
+  .tab{border:0;background:none;font:inherit;font-size:15px;font-weight:700;letter-spacing:-.01em;color:var(--mute);padding:7px 14px;border-radius:20px;cursor:pointer;transition:all .3s var(--ease)}
+  .tab.on{background:var(--ink);color:#fff}
+  .filters{display:flex;gap:8px;padding:6px 18px 10px}
+  .dot{width:30px;height:30px;border-radius:50%;border:2.5px solid transparent;cursor:pointer;transition:transform .25s var(--ease),opacity .25s;display:grid;place-items:center;font-size:11px;font-weight:800}
+  .dot.g{background:var(--green)}.dot.a{background:var(--amber)}.dot.r{background:var(--red)}
+  .dot.off{opacity:.25;transform:scale(.85)}
+  .scroll{flex:1;overflow-y:auto;padding:0 18px 90px;scrollbar-width:none}
+  .scroll::-webkit-scrollbar{display:none}
+  .cat{margin-top:14px}
+  .cat h2{font-size:22px;letter-spacing:-.035em;font-weight:800;display:flex;justify-content:space-between;align-items:baseline}
+  .cat h2 em{font-style:normal;font-size:13px;color:var(--mute);font-weight:600;letter-spacing:0}
+  .stack{position:relative;margin-top:10px;transition:height .45s var(--ease);cursor:pointer}
+  .card{position:absolute;left:0;right:0;height:84px;border-radius:26px;padding:14px 18px;transition:all .45s var(--ease);overflow:hidden}
+  .card b{display:block;font-size:16px;letter-spacing:-.02em;line-height:1.15}
+  .card span{display:block;margin-top:4px;font-size:12.5px;font-weight:600;opacity:.7}
+  .card .why{margin-top:6px;font-size:12px;font-weight:500;opacity:.75;line-height:1.3}
+  .card.g{background:var(--green)}.card.a{background:var(--amber)}.card.r{background:var(--red)}
+  .stack:not(.open) .card:not(:first-child) .why{display:none}
+  .stack.open .card{height:112px}
+  .stat{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:14px}
+  .big{border-radius:24px;padding:16px;font-weight:800;font-size:44px;letter-spacing:-.05em;line-height:1}
+  .big small{display:block;font-size:12px;font-weight:600;letter-spacing:0;margin-top:6px;opacity:.7}
+  .bar{margin-top:10px;height:34px;border-radius:17px;background:#f0f0f0;display:flex;overflow:hidden}
+  .bar div{display:grid;place-items:center;font-size:12px;font-weight:800;color:#111}
+  .note{margin-top:16px;font-size:12px;color:var(--mute);line-height:1.4}
+  .hide{display:none}
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="top">
+    <h1>Hello,<br>Srikar</h1>
+    <div class="avatar">ST</div>
+    <p class="sub" id="sub"></p>
+    <div class="timeline" id="timeline"></div>
+  </div>
+  <div class="sheet">
+    <div class="tabs">
+      <button class="tab on" data-t="apps">Applications · <span id="count"></span></button>
+      <button class="tab" data-t="stats">Statistics</button>
+    </div>
+    <div class="filters" id="filters">
+      <div class="dot g" data-c="g" title="Likely"></div>
+      <div class="dot a" data-c="a" title="50/50"></div>
+      <div class="dot r" data-c="r" title="Long shot"></div>
+    </div>
+    <div class="scroll" id="apps"></div>
+    <div class="scroll hide" id="stats"></div>
+  </div>
+</div>
+<script>
+// SAMPLE DATA for the preview. Jobs come from the first real scan; colours are illustrative until the scoring step runs.
+const D=[
+ {cat:"Software Engineering",items:[
+  ["MongoDB","Software Engineer 2","Dublin","g","About 3 years of backend experience; mid-level title."],
+  ["Twilio","Software Engineer, DevOps Observability","Remote, Ireland","g","Docker, CI/CD and monitoring match your GITS work."],
+  ["Stripe","Software Engineer, New Grad","Dublin","a","Early-career role, but you graduated Aug 2025."],
+  ["Stripe","Full-Stack Software Engineer","Dublin","a","Strong stack fit; experience bar unclear."],
+  ["Okta","Senior Software Engineer, Core Identity","Dublin","r","Senior title: long shot."]]},
+ {cat:"Cybersecurity",items:[
+  ["Stripe","Security Engineer, New Grad","Dublin","a","Entry-level security; thin security record so far."],
+  ["Intercom","Technical Support Engineer","Dublin","g","Technical, near your skills, good way in."],
+  ["Intercom","Senior Application Security Engineer","Dublin","r","Senior: long shot, still worth a try."]]},
+ {cat:"Research & PhD",items:[
+  ["Trinity College Dublin","Funded PhD, networked systems","Dublin","a","Matches your PG Dip; needs a supervisor."],
+  ["Placeholder","PhD search starts after your paper details","Ireland / EU","a","Waiting on your paper and research areas."]]}
+];
+const col={g:"Likely",a:"50/50",r:"Long shot"};
+const on={g:1,a:1,r:1};
+const cnt=()=>D.flatMap(c=>c.items).filter(i=>on[i[3]]).length;
+document.getElementById("sub").textContent="3 follow-ups due today";
+const hours=["9:00","10:00","11:00","12:00","13:00","14:00"];
+const ev=[[0,"S","Stripe","Follow up",14,"#635bff"],[2,"M","MongoDB","Apply by 11:30",50,"#00684a"],[4,"T","Trinity","Email supervisor",20,"#0a3d91"]];
+const tl=document.getElementById("timeline");
+hours.forEach((h,i)=>{const s=document.createElement("div");s.className="slot"+(i==0?" now":"");s.innerHTML=i==0?`<span>${h} AM</span>`:h;
+  ev.filter(e=>e[0]==i).forEach(e=>{const c=document.createElement("div");c.className="chip";c.style.top=e[4]+"px";c.innerHTML=`<i style="background:${e[5]}">${e[1]}</i><div>${e[2]}<small>${e[3]}</small></div>`;s.appendChild(c)});tl.appendChild(s)});
+function render(){
+  document.getElementById("count").textContent=cnt();
+  const a=document.getElementById("apps");a.innerHTML="";
+  D.forEach(c=>{const it=c.items.filter(i=>on[i[3]]);if(!it.length)return;
+    const w=document.createElement("div");w.className="cat";w.innerHTML=`<h2>${c.cat}<em>${it.length}</em></h2>`;
+    const st=document.createElement("div");st.className="stack";
+    const place=open=>{st.classList.toggle("open",open);const step=open?122:14;st.style.height=(open?it.length*step:84+(Math.min(it.length,4)-1)*14)+"px";
+      [...st.children].forEach((k,i)=>{k.style.top=(open?i*step:i*14)+"px";k.style.zIndex=it.length-i;k.style.transform=open?"none":`scale(${1-i*.0})`})};
+    it.forEach(i=>{const k=document.createElement("div");k.className="card "+i[3];k.innerHTML=`<b>${i[1]}</b><span>${i[0]} · ${i[2]} · ${col[i[3]]}</span><div class="why">${i[4]}</div>`;st.appendChild(k)});
+    st.onclick=()=>place(!st.classList.contains("open"));place(false);w.appendChild(st);a.appendChild(w)});
+  const all=D.flatMap(c=>c.items),n=k=>all.filter(i=>i[3]==k).length;
+  document.getElementById("stats").innerHTML=`<div class="stat">
+    <div class="big" style="background:var(--green)">${n("g")}<small>Likely</small></div>
+    <div class="big" style="background:var(--amber)">${n("a")}<small>50/50</small></div>
+    <div class="big" style="background:var(--red)">${n("r")}<small>Long shot</small></div></div>
+    <div class="cat"><h2>By category</h2></div>`+D.map(c=>{const t=c.items.length;const f=k=>c.items.filter(i=>i[3]==k).length;
+      return `<div style="margin-top:12px;font-weight:700;font-size:14px">${c.cat}</div><div class="bar">${["g","a","r"].map(k=>f(k)?`<div style="flex:${f(k)};background:var(--${{g:"green",a:"amber",r:"red"}[k]})">${f(k)}</div>`:"").join("")}</div>`}).join("")+
+    `<p class="note">Sample numbers. The real app fills these from your scan, scores and application log.</p>`;
+}
+document.querySelectorAll(".dot").forEach(d=>d.onclick=()=>{const c=d.dataset.c;on[c]=on[c]?0:1;d.classList.toggle("off",!on[c]);render()});
+document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x==t));
+  const s=t.dataset.t=="stats";document.getElementById("stats").classList.toggle("hide",!s);document.getElementById("apps").classList.toggle("hide",s);document.getElementById("filters").classList.toggle("hide",s)});
+render();
+</script>
+</body>
+</html>

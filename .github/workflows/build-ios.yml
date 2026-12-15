@@ -1,0 +1,37 @@
+name: Build iPhone app (IPA)
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Install
+        run: npm install
+      - name: Web files
+        run: mkdir -p www && cp ui/index.html www/index.html
+      - name: Create iOS project
+        run: npx cap add ios
+      - name: Full screen, black, portrait only
+        run: bash native/patch-ios.sh
+      - name: Sync
+        run: npx cap sync ios
+      - name: Build (unsigned)
+        run: |
+          cd ios/App
+          if [ -d App.xcworkspace ]; then T="-workspace App.xcworkspace"; else T="-project App.xcodeproj"; fi
+          xcodebuild $T -scheme App -configuration Release -sdk iphoneos \
+            -derivedDataPath build CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build
+      - name: Package IPA
+        run: |
+          mkdir -p out/Payload
+          cp -R ios/App/build/Build/Products/Release-iphoneos/App.app out/Payload/
+          cd out && zip -qry JobSeeker.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: JobSeeker-ipa
+          path: out/JobSeeker.ipa
