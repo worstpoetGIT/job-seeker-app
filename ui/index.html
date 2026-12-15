@@ -198,7 +198,7 @@ html.app #a2hs{display:none!important}
 </style></head><script>if(window.navigator.standalone||matchMedia("(display-mode: standalone)").matches||matchMedia("(display-mode: fullscreen)").matches)document.documentElement.classList.add("sa")</script><body>
 <div class="phone" id="app"><div class="demo" id="demo">DEMO · made-up companies</div>
  <div class="scr" id="home">
-  <div class="bar"><div class="logo"><span class="jl">J</span><i class="jd"></i></div><div class="rbox"><div class="usage" id="usage"></div><div class="avatar">ST</div></div></div>
+  <div class="bar"><div class="logo"><span class="jl">J</span><i class="jd"></i></div><div class="rbox"><div class="usage" id="usage"></div><button class="avatar" id="bell" aria-label="Notifications" style="border:0;position:relative;cursor:pointer"><svg viewBox="0 0 24 24" style="width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"><path d="M6 9a6 6 0 0112 0c0 6 2 7 2 7H4s2-1 2-7"/><path d="M10 20a2 2 0 004 0"/></svg><b id="bcount" style="display:none;position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;border-radius:9px;background:#d7263d;color:#fff;font-size:11px;line-height:18px;text-align:center"></b></button></div></div>
   <p class="hello">Hello, Srikar</p><h1>Your<br><span class="dim">Roles (<span id="nr">0</span>)</span></h1>
   <div class="cstrip" id="cstrip"></div>
   <div class="fitrow">Show <div class="dot g" data-f="g"></div><div class="dot a" data-f="a"></div><div class="dot r" data-f="r"></div><span id="sub" style="margin-left:auto"></span></div>
@@ -389,6 +389,15 @@ function placeCards(){const cs=[...document.querySelectorAll('#roles .rc')];cs.f
   if(dx<-80||(dx<-30&&v>.5)){if(F.ci<cs.length-1){F.ci++;H.tick()}}else if(dx>80||(dx>30&&v>.5)){if(F.ci>0){F.ci--;H.tick()}}
   placeCards()};
  R.addEventListener('pointerup',end);R.addEventListener('pointercancel',end)})();
+
+// notifications inbox: the same messages that go to ntfy, shown inside the app (works while the app is open)
+let NT=[];const ago=a=>{const m=Math.max(0,Math.round((Date.now()-Date.parse(a))/60000));return m<1?'now':m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':Math.round(m/1440)+' d ago'};
+async function loadNotices(){try{NT=DEMO?[{at:new Date().toISOString(),title:'Job Seeker',text:'Demo: 8 new jobs are ready to review.'}]:(await api('/api/notices')).notices}catch(e){return}
+  const seen=+localStorage.nseen||0,un=NT.filter(n=>Date.parse(n.at)>seen).length,b=$('bcount');if(!b)return;b.style.display=un?'block':'none';b.textContent=un>9?'9+':un;
+  const top=NT[0]?Date.parse(NT[0].at):0;if(window.__ntop&&top>window.__ntop){try{H.success()}catch(e){}}window.__ntop=top}
+function showNotices(){H.tick();$('panel').innerHTML=`<h3>Notifications</h3>`+(NT.length?NT.slice(0,25).map(n=>`<div class="meta" style="margin-top:14px;color:#fff;font-weight:700">${esc(n.title)} <span style="font-weight:400;color:var(--mute)">· ${ago(n.at)}</span></div><p class="why" style="margin-top:2px">${esc(n.text)}</p>`).join(''):'<p class="why">Nothing yet.</p>')+'<button class="btn" id="nx">Close</button>';$('modal').classList.add('on');$('nx').onclick=close;localStorage.nseen=Date.now();$('bcount').style.display='none'}
+document.addEventListener('click',e=>{if(e.target.closest('#bell'))showNotices()});
+setInterval(loadNotices,30000);setTimeout(loadNotices,1200);
 setInterval(loadUsage,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)loadUsage()});setTimeout(loadUsage,700);
 function todoCard(j){if(!j.actions)return'';const st=[];
   if(j.fromScreenshot)st.push('I read this from your screenshot. If something looks wrong, check the original post.');
