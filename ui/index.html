@@ -398,6 +398,14 @@ async function loadNotices(){try{NT=DEMO?[{at:new Date().toISOString(),title:'Jo
 function showNotices(){H.tick();$('panel').innerHTML=`<h3>Notifications</h3>`+(NT.length?NT.slice(0,25).map(n=>`<div class="meta" style="margin-top:14px;color:#fff;font-weight:700">${esc(n.title)} <span style="font-weight:400;color:var(--mute)">· ${ago(n.at)}</span></div><p class="why" style="margin-top:2px">${esc(n.text)}</p>`).join(''):'<p class="why">Nothing yet.</p>')+'<button class="btn" id="nx">Close</button>';$('modal').classList.add('on');$('nx').onclick=close;localStorage.nseen=Date.now();$('bcount').style.display='none'}
 document.addEventListener('click',e=>{if(e.target.closest('#bell'))showNotices()});
 setInterval(loadNotices,30000);setTimeout(loadNotices,1200);
+
+// native push: ask permission, get the Apple device token, give it to the Pi (the Pi sends pushes once it has an APNs key)
+async function registerPush(){const P=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.PushNotifications;if(!P||!document.documentElement.classList.contains('app')||window.__pushDone)return;window.__pushDone=1;
+ try{let bid='';try{bid=(await window.Capacitor.Plugins.App.getInfo()).id}catch(e){}
+  P.addListener('registration',async tk=>{try{await api('/api/push/register',{token:tk.value,bundle:bid})}catch(e){}});
+  P.addListener('pushNotificationActionPerformed',()=>{});
+  const r=await P.requestPermissions();if(r.receive==='granted')await P.register()}catch(e){}}
+setTimeout(registerPush,2500);setInterval(()=>{if(localStorage.jk)registerPush()},60000);
 setInterval(loadUsage,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)loadUsage()});setTimeout(loadUsage,700);
 function todoCard(j){if(!j.actions)return'';const st=[];
   if(j.fromScreenshot)st.push('I read this from your screenshot. If something looks wrong, check the original post.');
