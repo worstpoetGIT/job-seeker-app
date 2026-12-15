@@ -1,6 +1,8 @@
 <!doctype html>
 <html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><link rel="manifest" href="/manifest.json"><link rel="apple-touch-icon" href="/icon.png"><style>html,body,*{touch-action:manipulation;-webkit-text-size-adjust:100%}</style>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><script>(function(){var C=window.Capacitor,app=!!(C&&C.isNativePlatform&&C.isNativePlatform());if(app)document.documentElement.classList.add('app');
+var v=document.querySelector('meta[name=viewport]'),ua=navigator.userAgent;
+if(!app&&/Macintosh/.test(ua)&&navigator.maxTouchPoints>1&&v){v.setAttribute('content','width=1280,initial-scale=1')}})()</script><link rel="manifest" href="/manifest.json"><link rel="apple-touch-icon" href="/icon.png"><style>html,body,*{touch-action:manipulation;-webkit-text-size-adjust:100%}</style>
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#000000"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>Job Seeker</title>
 <style>
 /* Palette from the user's Pinterest board "Designs Colors" */
@@ -154,14 +156,53 @@ h1{font-weight:700;font-size:50px;line-height:.96;letter-spacing:-.04em}
 .rbox{display:flex;align-items:center;gap:12px}.rbox .usage{margin:0}.rbox .usage .rtx{display:none}
 .fhead{position:relative}.fhead .usage{position:absolute;right:22px;top:max(43px,calc(env(safe-area-inset-top) - 3px));margin:0;flex-direction:row-reverse}
 .usage .rtx b{display:block;font-size:11.5px;font-weight:500;color:#8c8c8c}.usage .rtx span{font-size:13px;color:#f1efe6;font-weight:600}.rbox .usage .rtx{display:flex;text-align:right}.rbox .usage{flex-direction:row-reverse}.rbox .usage .rn{left:auto;right:0}.fhead .usage .rn{left:auto;right:0}
-</style></head><body>
+</style><style>#roles{display:block;position:relative;isolation:isolate;z-index:0;height:250px;margin:6px 22px 0;padding:0;overflow:visible;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+#roles .rc{position:absolute;inset:0;flex:none;width:auto;height:auto;border-radius:34px;transition:transform .38s cubic-bezier(.2,.8,.2,1),opacity .3s;will-change:transform;cursor:grab}
+#roles .rc.drag{transition:none;cursor:grabbing}#roles .rc h3{font-size:44px}#roles .rc small{font-size:14px}
+#cdots{display:flex;justify-content:center;gap:8px;margin:14px 0 4px}#cdots i{width:7px;height:7px;border-radius:4px;background:#333;transition:all .25s}#cdots i.on{width:22px;background:#fff}.fitrow{display:none}</style><style>
+/* action bar sits BELOW the reading area instead of floating over it */
+.apage{position:fixed;inset:0;height:100dvh}
+.apage .abody{flex:1 1 auto;min-height:0;padding-bottom:28px;-webkit-overflow-scrolling:touch}
+.apage .abar{position:static;flex:none;background:#000;border-top:1px solid #1a1a1f;padding:12px 16px calc(12px + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:10px}
+.apage .abar .btn{flex:1 1 0;min-width:0;max-width:none;padding:12px 6px;font-size:14px;white-space:nowrap;margin-top:0}
+.apage .abar .btn#rs{order:-1;flex:1 1 100%;font-size:17px;padding:15px}
+.apage .abar .btn.more{flex:0 0 56px}
+@media(max-width:899px){.apage .abar{padding-bottom:calc(66px + env(safe-area-inset-bottom));gap:8px}#ap2{font-size:30px!important}.apage .chips{display:none}.apage .fhead{padding-bottom:0}}@media(display-mode:standalone){.apage .abar{padding-bottom:calc(14px + env(safe-area-inset-bottom))}}
+.abody .doc pre{font-size:15px;line-height:1.55}
+</style><style>.gate.on{display:flex;flex-direction:column;gap:14px;overflow-y:auto}.gate>*{margin:0!important;flex:none}.gate h1{margin-bottom:6px!important}.gate .btn,.gate input{display:block;width:100%;box-sizing:border-box;position:static;transform:none;min-height:54px}.gate p{margin:0!important}</style><style>
+.gate input:focus,.gate input:focus-visible{outline:none!important;border:0!important;box-shadow:none!important}
+/* installed (full screen) mode: header tucked up under the clock, buttons close to the bottom edge */
+html.sa .fhead{padding-top:calc(env(safe-area-inset-top) + 2px)}
+html.sa .fhead .usage{top:calc(env(safe-area-inset-top) + 2px)}
+html.sa .scr{padding-top:calc(env(safe-area-inset-top) + 4px)}
+html.sa .vbar{padding-top:calc(env(safe-area-inset-top) + 2px)}
+html.sa .apage .abar{padding-bottom:calc(6px + env(safe-area-inset-bottom))}
+.usage .rtx b{color:#c9c9cf!important}
+</style><style>
+/* ===== iPhone app layout: header (back + usage) in the status-bar row, footer buttons fill the bottom, middle scrolls ===== */
+html.app .apage{overflow-y:auto;display:none;-webkit-overflow-scrolling:touch;padding-top:62px;padding-bottom:150px}
+html.app .apage.on{display:block}
+html.app .apage::before{content:"";position:fixed;left:0;right:0;top:0;height:60px;background:#000;z-index:30}
+html.app .apage .fhead{padding-top:4px}
+html.app .apage .fhead .back{position:fixed;left:16px;top:8px;z-index:31}
+html.app .apage .fhead .usage{position:fixed;right:16px;top:8px;z-index:31}
+html.app .apage .abody{overflow:visible;flex:none;min-height:0;padding-bottom:8px}
+html.app .apage .abar{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 12px 14px;border-top:0;background:#000}
+html.app .apage .abar .btn{padding:18px 6px;font-size:15px}
+html.app .apage .abar .btn#rs{padding:20px;font-size:18px}
+html.app .fpage>.fhead{padding-top:64px}
+html.app .fhead .usage{top:8px}
+html.app .fpage .back,html.app .page .back{position:absolute;left:16px;top:8px}
+html.app .scr{padding-top:14px}
+html.app #a2hs{display:none!important}
+</style></head><script>if(window.navigator.standalone||matchMedia("(display-mode: standalone)").matches||matchMedia("(display-mode: fullscreen)").matches)document.documentElement.classList.add("sa")</script><body>
 <div class="phone" id="app"><div class="demo" id="demo">DEMO · made-up companies</div>
  <div class="scr" id="home">
   <div class="bar"><div class="logo"><span class="jl">J</span><i class="jd"></i></div><div class="rbox"><div class="usage" id="usage"></div><div class="avatar">ST</div></div></div>
   <p class="hello">Hello, Srikar</p><h1>Your<br><span class="dim">Roles (<span id="nr">0</span>)</span></h1>
   <div class="cstrip" id="cstrip"></div>
   <div class="fitrow">Show <div class="dot g" data-f="g"></div><div class="dot a" data-f="a"></div><div class="dot r" data-f="r"></div><span id="sub" style="margin-left:auto"></span></div>
-  <div class="hs" id="roles"></div>
+  <div class="hs" id="roles"></div><div id="cdots"><i></i><i></i></div>
   <div class="sec"><h2>Schedule</h2><button class="todaybtn" id="todaybtn">Today</button></div>
   <div class="week" id="week"></div><div class="tl" id="tl"></div>
  </div>
@@ -170,16 +211,16 @@ h1{font-weight:700;font-size:50px;line-height:.96;letter-spacing:-.04em}
  <div class="apage" id="apage"><div class="fhead"><button class="back" id="aback"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="usage" id="usage2"></div><p id="ap1"></p><h2 id="ap2" style="font-size:38px"></h2><div class="chips" id="ap3"></div></div><div class="abody" id="abody"></div><div class="abar" id="abar"></div></div>
  <div class="viewer" id="editor"><div class="vbar"><button id="ex">Cancel</button><span id="et"></span><button class="pri" id="es">Save</button></div><textarea id="ea" spellcheck="true" autocapitalize="sentences"></textarea><div id="en"></div></div><div class="viewer" id="viewer"><div class="vbar"><button id="vx">Close</button><span id="vt"></span><button class="pri" id="vd">Download</button></div><iframe id="vf" title="Document"></iframe></div>
  <div class="modal" id="modal"><div class="panel" id="panel"></div></div>
- <div class="gate" id="gate"><h1>Job<br><span class="dim">Seeker</span></h1><p>Enter your private key to connect to your Pi. You only do this once on this device.</p><input id="key" type="password" placeholder="Secret key" autocomplete="off"><button class="btn pri" id="go">Connect</button><p id="err" style="color:#a3131f"></p></div>
+ <div class="gate" id="gate"><h1>Job<br><span class="dim">Seeker</span></h1><p id="gp">Enter your email and we will send you a 6-digit code. You only do this once on this device.</p><input id="gem" type="email" inputmode="email" autocomplete="email" autocapitalize="off" placeholder="Email address"><button class="btn pri" id="gsend">Email me a code</button><input id="key" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6-digit code" style="display:none"><button class="btn pri" id="go" style="display:none">Sign in</button><p id="err" style="color:#a3131f"></p></div>
 </div>
 <script>
 const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const CATS=['Software Engineering','Cybersecurity','IT Support','Research & PhD'],COUNTRIES=['Ireland','UK','Finland','India','Remote (Europe)','Shared links'],LBL={g:'Likely',a:'50/50',r:'Long shot'},COL={g:'var(--green)',a:'var(--shine)',r:'var(--scarlet)'};
+const CATS=['Software Engineering','Cybersecurity','IT Support','Research & PhD'],COUNTRIES=['Ireland','Finland','India','Remote (Europe)','Shared links'],LBL={g:'Likely',a:'50/50',r:'Long shot'},COL={g:'var(--green)',a:'var(--shine)',r:'var(--scarlet)'};
 const SVG={code:'<path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/>',shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>',head:'<path d="M4 14v-2a8 8 0 0116 0v2M4 14h3v5H4zM17 14h3v5h-3z"/>',flask:'<path d="M9 3h6M10 3v6l-5 9a2 2 0 002 3h10a2 2 0 002-3l-5-9V3"/>',arrow:'<path d="M7 17L17 7M9 7h8v8"/>',phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/>'};
 const ICON={'Software Engineering':'code','Cybersecurity':'shield','IT Support':'head','Research & PhD':'flask'};
 const svg=n=>`<svg viewBox="0 0 24 24">${SVG[n]}</svg>`;
 const DEMO=new URLSearchParams(location.search).has('demo'),iso=d=>d.toLocaleDateString('en-CA'),TODAY=iso(new Date());
-let D={jobs:[],interviews:[]},F={country:'Ireland',dom:null,tab:'new',fit:{g:1,a:1,r:1},day:TODAY};
+let D={jobs:[],interviews:[]},F={country:'Ireland',dom:null,col:null,tab:'new',fit:{g:1,a:1,r:1},day:TODAY};
 function domainOf(t,c){if(c=='Research & PhD'||c=='IT Support')return c;if(c=='Cybersecurity'){if(/application security/i.test(t))return'Application Security';if(/soc|operations|incident/i.test(t))return'Security Operations';if(/grc|compliance/i.test(t))return'GRC & Compliance';if(/cloud/i.test(t))return'Cloud & Identity Security';return'Security Engineering'}if(/devops|platform|sre/i.test(t))return'DevOps & Platform';if(/backend/i.test(t))return'Backend Engineering';if(/full/i.test(t))return'Full-Stack & Web';return'Software Engineering'}
 function demoData(){const co=['Northwind','Contoso','Fabrikam','Globex','Initech','Umbrella','Hooli','Vandelay','Stark Labs','Wayne Tech','Acme Cloud','Tyrell'];const T={'Software Engineering':['Software Engineer 2','Backend Engineer','Full-Stack Engineer','Senior Software Engineer','Platform Engineer'],'Cybersecurity':['Application Security Engineer','SOC Analyst','Cloud Security Engineer','Senior Security Engineer'],'IT Support':['Service Desk Analyst','IT Support Technician'],'Research & PhD':['Research Fellow, Networked Systems']};
  const fits=['g','a','a','r','g','a','r','a'],st=['new','new','new','applied','new','offer','new','applied','rejected','new'];let k=0,jobs=[];
@@ -196,7 +237,8 @@ const BASE=(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacito
 const api=async(p,body)=>{if(DEMO)return demoApi(p,body);const r=await fetch(BASE+p,{method:body?'POST':'GET',headers:{Authorization:'Bearer '+localStorage.jk,...(body?{'Content-Type':'application/json'}:{})},body:body?JSON.stringify(body):undefined});if(r.status==401){localStorage.removeItem('jk');gate();throw 0}if(!r.ok)throw new Error(r.status);if(body&&HAP[p])H[HAP[p]]();return r.json()};
 function demoApi(p,b){if(!b)return D;if(HAP[p])H[HAP[p]]();const j=D.jobs.find(x=>x.id==b.id);const m={'/api/applied':'applied','/api/skip':'skipped','/api/undo':'new','/api/offer':'offer','/api/rejected':'rejected'};if(m[p])j.status=m[p];if(p=='/api/interview'){D.interviews.push({n:Date.now(),...b});j.status='applied'}if(p=='/api/interview/delete')D.interviews=D.interviews.filter(i=>i.n!=b.n);return D}
 function gate(m){$('gate').classList.add('on');$('err').textContent=m||''}
-$('go').onclick=async()=>{localStorage.jk=$('key').value.trim();try{await load();$('gate').classList.remove('on')}catch{$('err').textContent='That key did not work.'}};
+$('gsend').onclick=async()=>{const b=$('gsend');b.disabled=true;$('err').textContent='';try{const r=await fetch(BASE+'/auth/request',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:$('gem').value})});if(!r.ok)throw r.status;$('gp').textContent='If that address is allowed, a code is on its way. Check your inbox (and Spam), then type it here. It works for 10 minutes.';$('key').style.display='';$('go').style.display='';b.textContent='Send a new code';$('key').focus()}catch(e){$('err').textContent=e==429?'Wait a minute, then ask again.':'Could not send the email. Try again.'}b.disabled=false};
+$('go').onclick=async()=>{$('err').textContent='';try{const r=await fetch(BASE+'/auth/verify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:$('key').value})});if(!r.ok)throw r.status;localStorage.jk=(await r.json()).token;await load();$('gate').classList.remove('on');$('key').value=''}catch(e){$('err').textContent=e==429?'Too many tries. Wait 15 minutes.':'That code did not work. Check it or send a new one.'}};
 async function load(){D=await api('/api/jobs');render();loadUsage()}
 const n=(a,f)=>a.filter(f).length,cj=()=>D.jobs.filter(j=>j.countries.includes(F.country)),ord={g:0,a:1,r:2},ini=s=>(String(s).trim()[0]||'?').toUpperCase();
 const inTab=(j,t)=>t=='applied'?(j.status=='applied'||j.status=='offer'):j.status==t;
@@ -207,11 +249,12 @@ function render(){
   $('sub').textContent=`${n(J,j=>j.status=='new')} to apply · ${n(J,j=>inTab(j,'applied'))} applied`;
   $('cstrip').innerHTML=COUNTRIES.map(c=>`<button class="ci ${F.country==c?'on':''}" data-c="${esc(c)}"><b>${c.replace(' (Europe)','')}</b><small>${n(J,j=>j.countries.includes(c))} jobs</small><i></i></button>`).join('');
   document.querySelectorAll('[data-f]').forEach(d=>d.classList.toggle('off',!F.fit[d.dataset.f]));
-  const act=cJ.filter(j=>j.status!='skipped'&&F.fit[j.fit]);let cards=[];
-  for(const c of CATS){const doms=[...new Set(act.filter(j=>j.category==c).map(j=>j.domain))];for(const d of doms){const it=act.filter(j=>j.domain==d);cards.push({c,d,it})}}
-  $('nr').textContent=cards.length;
-  $('roles').innerHTML=cards.map(({c,d,it})=>{const f=domFit(it),ap=n(it,j=>inTab(j,'applied')),cos=[...new Set(it.map(j=>j.company))].slice(0,3);
-    return `<div class="rc ${f}" data-dom="${esc(d)}"><div class="ico">${svg(ICON[c])}</div><div class="arr">${svg('arrow')}</div><div><small>${esc(c)}</small><h3>${two(d)}</h3><div class="pill"><div class="bub">${cos.map(x=>`<b>${esc(ini(x))}</b>`).join('')}</div><span style="margin-left:8px">${it.length} ${it.length==1?'job':'jobs'}</span><div class="prog"><div style="width:${it.length?ap*100/it.length:0}%"></div></div></div></div></div>`}).join('')||'<p class="note" style="padding:0 22px">Nothing here for this country yet.</p>';
+  const act=cJ.filter(j=>j.status!='skipped');
+  const CN={g:['Green','Likely'],a:['Yellow','50/50']};
+  $('nr').textContent=act.length;
+  $('roles').innerHTML=['g','a'].map(k=>{const it=act.filter(j=>j.fit==k),todo=n(it,j=>j.status=='new'),ap=n(it,j=>inTab(j,'applied')),cos=[...new Set(it.map(j=>j.company))].slice(0,3);
+    return `<div class="rc ${k}" data-ck="${k}"><div class="arr">${svg('arrow')}</div><div><small>${CN[k][1]}${k=='r'?' · apply on the company site':''}</small><h3>${CN[k][0]}</h3><div class="pill"><div class="bub">${cos.map(x=>`<b>${esc(ini(x))}</b>`).join('')}</div><span style="margin-left:8px">${it.length} ${it.length==1?'job':'jobs'} · ${todo} to apply</span><div class="prog"><div style="width:${it.length?ap*100/it.length:0}%"></div></div></div></div></div>`}).join('');
+  placeCards();
   schedule();
   if(F.dom!==null)folderPage()}
 const svgInline=n=>`<svg viewBox="0 0 24 24" style="width:13px;height:13px;vertical-align:-2px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round">${SVG[n]}</svg>`;
@@ -222,10 +265,10 @@ function schedule(){const now=new Date(),dow=(now.getDay()+6)%7,mon=new Date(now
   else rows.push(['','<div class="tk off">Day off. No rounds on Sunday.</div>']);
   D.interviews.filter(i=>i.date==F.day).forEach(i=>rows.push([i.time,`<div class="tk iv" data-iv="${i.n}">${esc(i.company)}<small>${svgInline('phone')} ${esc(i.kind)} interview · ${esc(i.title)}</small></div>`]));
   rows.sort((a,b)=>a[0].localeCompare(b[0]));$('tl').innerHTML=rows.map(([t,h])=>`<div class="tr"><time>${t}</time>${h}</div>`).join('')}
-function folderPage(){const all=F.dom=='*',J0=cj().filter(j=>all||j.domain==F.dom);$('fpage').classList.add('on');$('fs').textContent=`${F.country} · ${J0.length} ${J0.length==1?'job':'jobs'}`;$('ft').innerHTML=two(all?'All roles':F.dom);
+function folderPage(){const all=F.dom=='*',J0=cj().filter(j=>j.status!='skipped'&&(all||j.domain==F.dom)&&(!F.col||j.fit==F.col));$('fpage').classList.add('on');$('fs').textContent=`${F.country} · ${J0.length} ${J0.length==1?'job':'jobs'}`;$('ft').innerHTML=F.col?two({g:'Green applications',a:'Yellow applications',r:'Red applications'}[F.col]):two(all?'All roles':F.dom);
   $('ttabs').innerHTML=TABS.map(([t,l])=>`<button class="ttab ${F.tab==t?'on':''}" data-t="${t}">${l}${t!='stats'?`<em>${n(J0,j=>inTab(j,t))}</em>`:''}</button>`).join('');
   if(F.tab=='stats'){$('fbody').innerHTML=stats(J0);return}
-  const it=J0.filter(j=>inTab(j,F.tab)).sort((a,b)=>ord[a.fit]-ord[b.fit]);
+  const it=J0.filter(j=>inTab(j,F.tab)).sort((a,b)=>ord[a.fit]-ord[b.fit]||a.company.localeCompare(b.company));
   $('fbody').innerHTML=it.map(j=>`<div class="jc ${j.fit}" data-id="${j.id}"><div class="ico">${esc(ini(j.company))}</div><div class="t"><b>${esc(j.company)}${j.status=='offer'?'<u>OFFER</u>':''}</b><span>${esc(j.title)} · ${esc(j.location.slice(0,28))}</span><p>${LBL[j.fit]} · ${esc(j.why)}</p></div></div>`).join('')||'<p class="note">Nothing here yet.</p>'}
 const pct=(a,b)=>b?Math.round(a*100/b):0;
 function stats(J){const t=J.length;if(!t)return'<p class="note">No jobs here yet.</p>';const g=n(J,j=>j.fit=='g'),a=n(J,j=>j.fit=='a'),r=n(J,j=>j.fit=='r');
@@ -330,7 +373,23 @@ function drawUsage(){const els=[$('usage'),$('usage2'),$('usage3')].filter(Boole
 let EK=null;
 function editDoc(k){const raw=(window.__raw||{})[k];if(raw==null)return;EK=k;$('et').textContent={cv:'Edit CV',cover:'Edit cover letter',answers:'Edit answers'}[k];$('ea').value=String(raw).replace(/<!--[\s\S]*?-->/g,'').trim();$('en').textContent=k=='cv'?'Lines starting with # or - set the layout of the PDF. Keep the CV to one page.':'Changes are saved on your Pi. The PDF is rebuilt from this text.';$('editor').classList.add('on')}
 async function saveEdit(){if(DEMO){DD[RV][EK]=$('ea').value;$('editor').classList.remove('on');H.success();drawReview(J(RV),DD[RV]);return}const b=$('es');b.textContent='Saving…';try{const r=await api('/api/application/save',{id:RV,doc:EK,text:$('ea').value});$('editor').classList.remove('on');H.success();const d=await api('/api/application?id='+RV);drawReview(J(RV),d);if(EK=='cv'&&r.pages>1)alert('Saved. Your CV is now '+r.pages+' pages. Shorten it to fit one page.')}catch(e){alert('Could not save. Check your connection and try again.')}b.textContent='Save'}
-setInterval(loadUsage,60000);setTimeout(loadUsage,700);
+
+// swipeable colour cards: Green > Yellow > Red, swipe left for next, right for previous
+F.ci=F.ci||0;
+function cardPos(i,dx){const d=i-F.ci;if(d<0)return{t:`translateX(${-115+(dx||0)/3.9}%) rotate(${-14+(dx||0)/30}deg)`,o:0,z:10+i};if(d===0)return{t:`translateX(${dx||0}px) rotate(${(dx||0)/28}deg)`,o:1,z:30};return{t:`translateY(${16*d}px) scale(${1-.05*d})`,o:1-.25*d,z:30-d}}
+function placeCards(){const cs=[...document.querySelectorAll('#roles .rc')];cs.forEach((c,i)=>{const p=cardPos(i);c.style.transform=p.t;c.style.opacity=p.o;c.style.zIndex=p.z;c.style.pointerEvents=i===F.ci?'auto':'none'});document.querySelectorAll('#cdots i').forEach((d,i)=>d.classList.toggle('on',i===F.ci))}
+(()=>{const R=$('roles');let st=null;
+ R.addEventListener('pointerdown',e=>{const c=e.target.closest('.rc');if(!c)return;st={x:e.clientX,y:e.clientY,t:Date.now(),dx:0,moved:false,c};try{R.setPointerCapture(e.pointerId)}catch{}});
+ R.addEventListener('pointermove',e=>{if(!st)return;const dx=e.clientX-st.x;if(Math.abs(dx)>6)st.moved=true;if(!st.moved)return;st.dx=dx;const cs=[...R.querySelectorAll('.rc')];
+  const back=dx>0&&F.ci>0,ti=back?F.ci-1:F.ci;cs.forEach(c=>c.classList.remove('drag'));const c=cs[ti];c.classList.add('drag');
+  if(back){c.style.transform=`translateX(${-115+dx/3.9}%) rotate(${-14+dx/30}deg)`;c.style.opacity=Math.min(1,dx/150);c.style.zIndex=40}else{const lim=F.ci===cs.length-1?dx/3:dx;c.style.transform=`translateX(${lim}px) rotate(${lim/28}deg)`}});
+ const end=e=>{if(!st)return;const {dx,moved,c,t}=st;st=null;const cs=[...R.querySelectorAll('.rc')];cs.forEach(x=>x.classList.remove('drag'));
+  if(!moved){if(c&&c.dataset.ck){H.tick();F.col=c.dataset.ck;F.dom='*';F.tab='new';render()}return}
+  const v=Math.abs(dx)/Math.max(1,Date.now()-t);
+  if(dx<-80||(dx<-30&&v>.5)){if(F.ci<cs.length-1){F.ci++;H.tick()}}else if(dx>80||(dx>30&&v>.5)){if(F.ci>0){F.ci--;H.tick()}}
+  placeCards()};
+ R.addEventListener('pointerup',end);R.addEventListener('pointercancel',end)})();
+setInterval(loadUsage,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)loadUsage()});setTimeout(loadUsage,700);
 function todoCard(j){if(!j.actions)return'';const st=[];
   if(j.fromScreenshot)st.push('I read this from your screenshot. If something looks wrong, check the original post.');
   if(j.screenshotUnreadable)st.push('I could not read any text in that screenshot. Try a sharper one, or paste the text of the post.');
@@ -354,29 +413,34 @@ function drawReview(j,docs){if(!j)return;const s=j.status;$('ap1').textContent=`
   $('abody').innerHTML='<div class="al">'+todoCard(j)+`<div class="doc"><div class="dt">Why this fit</div><p class="empty" style="color:#d4d8e8;font-size:14px">${esc(j.why)}</p></div>`+doc(t1,docs.cv,'Your one-page CV for this company will appear here once it has been written for this job.')+doc(t2,docs.cover,'Your cover letter for this company will appear here once it has been written.')+doc(t3,docs.answers,'Answers to the application form questions will appear here.')+'</div><div class="ar"><div class="pvt"><button data-pv="cv" class="on">CV</button><button data-pv="cover">Cover letter</button></div><iframe id="pvf" title="Preview"></iframe></div>';if(DESK&&docs.cv)loadPreview('cv');
   const red=j.fit=='r'&&!docs.cv;
   if(red)$('abody').innerHTML='<div class="al">'+todoCard(j)+`<div class="doc"><div class="dt">Long shot<span class="st">Nothing written</span></div><p class="empty" style="color:#d4d8e8;font-size:14px">${esc(j.why)} I did not write a CV or cover letter for this one. Read the posting below, and if you still want it, open the posting and apply on the company site yourself.</p></div><div class="doc" id="postc"><div class="dt">Job posting</div><p class="empty">Loading the posting…</p></div></div>`;
-  else $('abody').querySelector('.al').insertAdjacentHTML('beforeend','<div class="doc" id="postc"><div class="dt">Job posting</div><p class="empty">Loading the posting…</p></div>');
+  else{const why=[...$('abody').querySelectorAll('.al .doc')].find(e=>/Why this fit/.test(e.textContent));const box='<div class="doc" id="postc"><div class="dt">Job description</div><p class="empty">Loading the job description…</p></div>';if(why)why.insertAdjacentHTML('afterend',box);else $('abody').querySelector('.al').insertAdjacentHTML('afterbegin',box)}
   loadPosting(j);
   const act=async p=>{await api(p,{id:j.id});await load();drawReview(J(j.id),docs)};window.__rawDocs=docs;
   $('abar').innerHTML=`<a class="btn pri" href="${esc(j.url)}" target="_blank" rel="noopener">Open posting</a>`+(s=='new'&&docs.cv&&j.fit!='r'?'<button class="btn grn" id="rs">Submit</button>':'')+(s=='new'?'<button class="btn" id="r1">Mark applied</button>':(s=='applied'||s=='offer')?'<button class="btn grn" id="r2">I got an offer</button>':'<button class="btn" id="r3">Move back</button>')+'<button class="btn more" id="rm">···</button>';
   if($('rs'))$('rs').onclick=()=>submitAsk(j);if($('r1'))$('r1').onclick=()=>act('/api/applied');if($('r2'))$('r2').onclick=()=>act('/api/offer');if($('r3'))$('r3').onclick=()=>act('/api/undo');$('rm').onclick=()=>detail(j)}
+function keyResp(t){const L=t.split('\n').map(x=>x.trim()),H=/^(key responsibilities|responsibilities|what you.ll do|what you will do|what you.ll be doing|what you.ll own|the role|in this role|your role|the opportunity|what.s the opportunity|day.to.day|about the role|what the job involves|how you.ll make an impact|you will|duties)\b.{0,40}$/i,E=/^(what we.re looking for|what you.ll bring|requirements|qualifications|who you are|about you|you have|you are|minimum qualifications|skills|nice to have|preferred|benefits|what we offer|why join|perks|compensation|about us|who we are|equal opportunity)\b.{0,60}$/i;
+  const i=L.findIndex(x=>x&&x.length<70&&H.test(x));if(i<0)return'';const out=[];for(let k=i+1;k<L.length&&out.length<14;k++){const x=L[k];if(!x){continue}if(x.length<70&&E.test(x))break;out.push(x)}return out.join('\n').slice(0,1800)}
 async function loadPosting(j){const el=$('postc');if(!el)return;let t=null;
   try{t=DEMO?'About the role\n\nThis is a made-up posting for the demo. In the real app, the full text of the job ad appears here, the same as on the company website: what the company does, what the job involves, what they ask for and what they offer.\n\nWhat you will do\n• Build and run services used by thousands of people\n• Work with a small team on a real product\n\nWhat we are looking for\n• Experience with Python or Node.js\n• Good habits with testing and code review':(await api('/api/posting?id='+j.id)).text}catch(e){}
   if(RV!=j.id||!$('postc'))return;
-  $('postc').innerHTML=`<div class="dt">Job posting</div>`+(t?`<pre style="font-size:13.5px;line-height:1.5;max-height:none;overflow:visible">${esc(t)}</pre>`:`<p class="empty">I could not read this posting from here. Tap “Open posting” to read it on the company site.</p>`)}
+  window.__resp=t?keyResp(t):'';window.__postFor=j.id;
+  $('postc').innerHTML=`<div class="dt">Job description<span class="st ok">Read this before you send</span></div>`+(t?(window.__resp?`<div class="meta" style="margin:6px 0 2px;color:#fff;font-weight:700">Key responsibilities</div><pre style="font-size:14px;line-height:1.5;max-height:none;overflow:visible;background:rgba(255,255,255,.07);border-radius:14px;padding:12px">${esc(window.__resp)}</pre><div class="meta" style="margin:14px 0 2px;color:#fff;font-weight:700">Full description</div>`:'')+`<pre style="font-size:13.5px;line-height:1.5;max-height:none;overflow:visible">${esc(t)}</pre>`:`<p class="empty">I could not read this posting from here. Tap “Open posting” to read it on the company site.</p>`)}
 
-function submitAsk(j){H&&H.light&&H.light();$('panel').innerHTML=`<h3>Send this application?</h3><div class="meta">${esc(j.company)} · ${esc(j.title)}</div><p class="why">I will open the company's form, fill it in with the CV, cover letter and answers on this page, and send it. This cannot be undone. If the form asks something I cannot answer from your details, I will stop and ask you first.</p>
+function submitAsk(j){H&&H.light&&H.light();$('panel').innerHTML=`<h3>Send this application?</h3><div class="meta">${esc(j.company)} · ${esc(j.title)}</div>${window.__postFor==j.id&&window.__resp?`<div class="meta" style="margin-top:10px;color:#fff;font-weight:700">Key responsibilities</div><pre style="font-size:13px;line-height:1.45;max-height:30vh;overflow:auto;white-space:pre-wrap">${esc(window.__resp)}</pre>`:'<div class="meta" style="margin-top:8px">Read the job description on the page behind this first.</div>'}<p class="why">I will open the company's form, fill it in with the CV, cover letter and answers on this page, and send it. This cannot be undone. If the form asks something I cannot answer from your details, I will stop and ask you first.</p>
  <button class="btn grn" id="sy">Send application</button><button class="btn" id="sp">Check the form first (sends nothing)</button><button class="btn" id="sc">Cancel</button>`;$('modal').classList.add('on');
  $('sy').onclick=()=>submitRun(j,{},false);$('sp').onclick=()=>submitRun(j,{},true);$('sc').onclick=close}
-async function submitRun(j,answers,dry){$('panel').innerHTML=`<h3>${dry?'Checking the form':'Sending'}…</h3><div class="meta">${esc(j.company)}</div><p class="why">Filling in the company's form. This takes up to a minute. Keep this open.</p>`;
+async function submitRun(j,answers,dry,force){$('panel').innerHTML=`<h3>${dry?'Checking the form':'Sending'}…</h3><div class="meta">${esc(j.company)}</div><p class="why">Filling in the company's form. This takes up to a minute. Keep this open.</p>`;
   if(DEMO){await new Promise(r=>setTimeout(r,1800));return submitShow(j,{status:dry?'ready':'submitted',demo:true},dry)}
-  let r;try{r=await api('/api/submit',{id:j.id,answers,dry})}catch(e){return submitShow(j,{status:'error',reason:'I could not reach the server.'},dry)}
+  let r;try{r=await api('/api/submit',{id:j.id,answers,dry,force:!!force})}catch(e){return submitShow(j,{status:'error',reason:'I could not reach the server.'},dry)}
   const t0=Date.now();while(r.status=='working'&&Date.now()-t0<170000){await new Promise(x=>setTimeout(x,2500));try{r=await api('/api/submit/status?id='+j.id)}catch(e){}}
   submitShow(j,r,dry)}
 function submitShow(j,r,dry){const open=`<a class="btn pri" href="${esc(j.url)}" target="_blank" rel="noopener">Open posting</a>`,done=`<button class="btn" id="sd">Close</button>`;
   if(r.status=='submitted'){H&&H.ok&&H.ok();$('panel').innerHTML=`<h3>Sent</h3><div class="meta">${esc(j.company)}</div><p class="why">${r.demo?'Demo only: nothing was sent. In the real app, the application goes to the company and the job moves to Applied.':'The company confirmed your application. I moved it to Applied.'}</p>${done}`;$('sd').onclick=()=>{close();DEMO?render():(load().then(()=>drawReview(J(j.id),window.__rawDocs||{})))}}
-  else if(r.status=='ready'){$('panel').innerHTML=`<h3>Form is ready</h3><div class="meta">${esc(j.company)}</div><p class="why">${r.demo?'Demo only. ':''}Everything fit and the company's form accepted it. Nothing was sent.</p><button class="btn grn" id="sy">Send it now</button>${done}`;$('sy').onclick=()=>submitRun(j,{},false);$('sd').onclick=close}
+  else if(r.status=='ready'){$('panel').innerHTML=`<h3>Form is ready</h3><div class="meta">${esc(j.company)}</div><p class="why">${r.demo?'Demo only. ':''}Everything fit and the company's form accepted it. Nothing was sent.</p>${(r.written||[]).map(w=>`<div class="meta" style="margin-top:10px">${esc(w.label)}</div><p class="why">${esc(w.text)}</p>`).join('')}<button class="btn grn" id="sy">Send it now</button>${done}`;$('sy').onclick=()=>submitRun(j,{},false);$('sd').onclick=close}
   else if(r.status=='needs-input'){const qs=r.questions||[];$('panel').innerHTML=`<h3>${qs.length>1?qs.length+' questions need you':'One question needs you'}</h3><div class="meta">${esc(j.company)}. I never guess these. Your answers are remembered for next time.</div>`+qs.map((q,i)=>`<label>${esc(q.label.replace(/\*/g,'').trim())}</label>${q.help?`<div class="meta">${esc(q.help)}</div>`:''}`+(q.options&&q.options.length?`<select data-q="${i}"><option value="">Choose…</option>${q.options.map(o=>`<option>${esc(o)}</option>`).join('')}</select>`:`<input data-q="${i}" type="text">`)).join('')+`<button class="btn grn" id="sy">Save and continue</button>${done}`;
     $('sy').onclick=()=>{const a={};let miss=false;document.querySelectorAll('#panel [data-q]').forEach(e=>{if(!e.value.trim())miss=true;a[qs[+e.dataset.q].label]=e.value});if(miss){$('sy').textContent='Answer every question first';return}submitRun(j,a,dry)};$('sd').onclick=close}
+  else if(r.status=='unknown'||r.status=='attempted'){const when=r.status=='attempted'&&r.at?' at '+new Date(r.since||r.at).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}):'';$('panel').innerHTML=`<h3>Check your email first</h3><div class="meta">${esc(j.company)}</div><p class="why">I pressed Send${when}, but the company page did not show a confirmation, so I can't tell if it went through. It may well have. Look in your inbox (and Spam) for a "thank you for applying" email from ${esc(j.company)}. Sending again could give them two applications.</p>${r.seen?`<div class="meta">The page said: ${esc(r.seen)}</div>`:''}<button class="btn grn" id="sm">I got the email: mark as applied</button><button class="btn" id="sf">No email: send again</button>${open}${done}`;
+    $('sm').onclick=async()=>{await api('/api/applied',{id:j.id});close();load()};$('sf').onclick=()=>submitRun(j,{},false,true);$('sd').onclick=close}
   else{const why={unsupported:'This job is not on a form I can fill yet.',busy:'Another application is being sent.'}[r.status];$('panel').innerHTML=`<h3>Not sent</h3><div class="meta">${esc(j.company)}</div><p class="why">${esc(r.reason||why||'Something went wrong.')} Nothing was marked as applied.</p>${open}${done}`;$('sd').onclick=close}}
 const t1='Tailored CV',t2='Cover letter',t3='Form answers';
 const J=id=>D.jobs.find(j=>j.id==id),close=()=>$('modal').classList.remove('on');
@@ -404,14 +468,16 @@ document.addEventListener('click',e=>{const pv=e.target.closest('[data-pv]');if(
   if(e.target.closest('#vd')){if(VB)saveBlob(VB,VN);return}
   const cv=e.target.closest('[data-copyv]');if(cv){navigator.clipboard&&navigator.clipboard.writeText(cv.dataset.copyv);cv.textContent='Copied';return}
   const cp=e.target.closest('[data-copy]');if(cp){navigator.clipboard&&navigator.clipboard.writeText(window.__docs[cp.dataset.copy]||'');cp.textContent='Copied';return}
-  const t=e.target.closest('#addlink,#aback,[data-id],[data-dom],[data-c],[data-t],[data-f],[data-iv],[data-day],#back,#todaybtn');if(!t)return;H.tick();
-  if(t.id=='addlink'){linkForm()}else if(t.id=='aback'){$('apage').classList.remove('on');RV=null}else if(t.id=='back'){F.dom=null;F.tab='new';$('fpage').classList.remove('on');render()}else if(t.id=='todaybtn'){F.day=TODAY;render()}
-  else if(t.dataset.id)openReview(J(t.dataset.id));else if(t.dataset.dom){F.dom=t.dataset.dom;F.tab='new';render()}else if(t.dataset.c){F.country=t.dataset.c;render()}else if(t.dataset.t){F.tab=t.dataset.t;render()}
+  const t=e.target.closest('#addlink,#aback,[data-id],[data-dom],[data-col],[data-c],[data-t],[data-f],[data-iv],[data-day],#back,#todaybtn');if(!t)return;H.tick();
+  if(t.id=='addlink'){linkForm()}else if(t.id=='aback'){$('apage').classList.remove('on');RV=null}else if(t.id=='back'){F.dom=null;F.col=null;F.tab='new';$('fpage').classList.remove('on');render()}else if(t.id=='todaybtn'){F.day=TODAY;render()}
+  else if(t.dataset.id)openReview(J(t.dataset.id));else if(t.dataset.col){F.col=t.dataset.col;F.dom='*';F.tab='new';render()}else if(t.dataset.dom){F.dom=t.dataset.dom;F.tab='new';render()}else if(t.dataset.c){F.country=t.dataset.c;render()}else if(t.dataset.t){F.tab=t.dataset.t;render()}
   else if(t.dataset.day){F.day=t.dataset.day;render()}else if(t.dataset.f){F.fit[t.dataset.f]=F.fit[t.dataset.f]?0:1;render()}
   else if(t.dataset.iv){const i=D.interviews.find(x=>x.n==t.dataset.iv);$('panel').innerHTML=`<h3>${esc(i.company)}</h3><div class="meta">${esc(i.title)}</div><div class="meta">${esc(i.date)} at ${esc(i.time)} · ${esc(i.kind)}</div><p class="why">${esc(i.notes)}</p><button class="btn" id="x1">Delete appointment</button><button class="btn" id="x2">Close</button>`;$('modal').classList.add('on');$('x2').onclick=close;$('x1').onclick=async()=>{await api('/api/interview/delete',{n:i.n});close();DEMO?render():load()}}});
 $('modal').onclick=e=>{if(e.target==$('modal'))close()};
 if(DEMO){$('demo').style.display='block';D=demoData();render()}else if(!localStorage.jk)gate();else load().catch(()=>{});
-</script></body></html>
+</script><div id="a2hs" style="display:none;position:fixed;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top));z-index:99;background:#1a3fa0;color:#fff;border-radius:18px;padding:12px 14px;font-size:14px;line-height:1.35"><b>Want it full screen?</b> Tap <b>Share</b> (the square with the arrow), then <b>Add to Home Screen</b>. Open it from the new icon and the browser bars are gone.<button id="a2x" style="float:right;margin-left:10px;border:0;background:rgba(255,255,255,.2);color:#fff;border-radius:10px;padding:4px 10px;font:inherit">OK</button></div>
+<script>(function(){var st=window.navigator.standalone||matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches;var ios=/iPhone|iPad/.test(navigator.userAgent);if(!st&&ios&&!localStorage.a2){var b=document.getElementById('a2hs');b.style.display='block';document.getElementById('a2x').onclick=function(){b.style.display='none';localStorage.a2=1}}})()</script>
+</body></html>
 
 <style>.logo{display:flex;align-items:flex-start;gap:3px;grid-template-columns:none}.logo .jl{font-weight:800;font-size:40px;line-height:1;letter-spacing:-.04em;color:#fff}.logo i.jd{width:9px;height:9px;border-radius:50%;background:var(--tang);margin-top:4px}/* ===== Laptop / big screen (website) ===== */
 @media(min-width:900px){

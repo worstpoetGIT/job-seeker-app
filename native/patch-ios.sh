@@ -2,16 +2,19 @@
 # Run on the macOS build machine after `npx cap add ios`. Makes the iPhone app full screen and black.
 set -euo pipefail
 APP=ios/App/App
-# Append to AppDelegate.swift (already part of the Xcode target; a new file would not be compiled)
+# SwiftUI shell: append our view controller + SwiftUI App to AppDelegate.swift (already in the Xcode target; a new file would not be compiled)
 grep -v "^import" native/MainViewController.swift >> "$APP/AppDelegate.swift"
-grep -q "class MainViewController" "$APP/AppDelegate.swift" || { echo "class append FAILED"; exit 1; }
-# Use our view controller instead of Capacitor's default one
-sed -i '' 's/customClass="CAPBridgeViewController" customModule="Capacitor"/customClass="MainViewController" customModule="App"/' "$APP/Base.lproj/Main.storyboard"
+# SwiftUI @main replaces UIKit's @UIApplicationMain (AppDelegate stays, attached through UIApplicationDelegateAdaptor)
+sed -i '' 's/^@UIApplicationMain//' "$APP/AppDelegate.swift"
+{ echo "import SwiftUI"; cat "$APP/AppDelegate.swift"; } > "$APP/AppDelegate.tmp" && mv "$APP/AppDelegate.tmp" "$APP/AppDelegate.swift"
+grep -q "struct JobSeekerApp" "$APP/AppDelegate.swift" || { echo "SwiftUI shell append FAILED"; exit 1; }
+grep -q "UIApplicationMain" "$APP/AppDelegate.swift" && { echo "UIApplicationMain still present"; exit 1; }
+# No storyboard entry point any more
+/usr/libexec/PlistBuddy -c "Delete :UIMainStoryboardFile" "$APP/Info.plist" 2>/dev/null || true
 # Hide the status bar from launch, and ask for dark launch background
 /usr/libexec/PlistBuddy -c "Add :UIStatusBarHidden bool true" "$APP/Info.plist" 2>/dev/null || /usr/libexec/PlistBuddy -c "Set :UIStatusBarHidden true" "$APP/Info.plist"
 /usr/libexec/PlistBuddy -c "Add :UIViewControllerBasedStatusBarAppearance bool true" "$APP/Info.plist" 2>/dev/null || /usr/libexec/PlistBuddy -c "Set :UIViewControllerBasedStatusBarAppearance true" "$APP/Info.plist"
 /usr/libexec/PlistBuddy -c "Add :UIUserInterfaceStyle string Dark" "$APP/Info.plist" 2>/dev/null || /usr/libexec/PlistBuddy -c "Set :UIUserInterfaceStyle Dark" "$APP/Info.plist"
-grep -q MainViewController "$APP/Base.lproj/Main.storyboard" && echo "storyboard patched" || { echo "storyboard patch FAILED"; exit 1; }
 # Portrait only on iPhone and iPad: the app never rotates
 /usr/libexec/PlistBuddy -c "Delete :UISupportedInterfaceOrientations" "$APP/Info.plist" 2>/dev/null
 /usr/libexec/PlistBuddy -c "Add :UISupportedInterfaceOrientations array" -c "Add :UISupportedInterfaceOrientations:0 string UIInterfaceOrientationPortrait" "$APP/Info.plist"
