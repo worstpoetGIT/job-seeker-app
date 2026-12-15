@@ -199,6 +199,9 @@ html.app .scr{padding-top:14px}
 .ttab,.ttab.on{flex:0 0 auto;height:40px!important;margin:0!important;border-radius:999px!important;padding:0 11px!important;font-size:12px!important}
 .ttab.on::before,.ttab.on::after{display:none!important;content:none!important}
 .ttab{background:#121a30!important;color:#9db8f0!important}.ttab.on{background:#f1efe6!important;color:#0b0b0d!important}.ttab.on em{opacity:.6}
+.vrow{display:flex;gap:6px;padding:0 12px 10px;overflow-x:auto;scrollbar-width:none;flex:0 0 auto;position:relative;z-index:3}.vrow::-webkit-scrollbar{display:none}
+.vp{flex:0 0 auto;border:0;font:inherit;font-size:12px;font-weight:700;height:34px;border-radius:999px;padding:0 12px;background:#121a30;color:#9db8f0;cursor:pointer;white-space:nowrap}.vp em{font-style:normal;opacity:.6;margin-left:4px}.vp.on{background:#f1efe6;color:#0b0b0d}
+.jc p b.ext{display:inline-block;font-size:11px;font-weight:700;background:#000;color:#f1efe6;border-radius:999px;padding:1px 8px}
 /* country strip as pills too */
 #cstrip{gap:8px;align-items:center}
 .ci{min-width:0!important;display:flex!important;align-items:baseline;gap:6px;height:40px;border-radius:999px!important;padding:0 16px!important;background:#121a30!important;color:#9db8f0!important;white-space:nowrap;align-items:center!important}
@@ -242,7 +245,7 @@ html.app .apage .abar{background:linear-gradient(rgba(0,0,0,0),#000 22px);paddin
   <div class="sec"><h2>Schedule</h2><button class="todaybtn" id="todaybtn">Today</button></div>
   <div class="week" id="week"></div><div class="tl" id="tl"></div>
  </div>
- <div class="fpage" id="fpage"><div class="fhead"><button class="back" id="back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="usage" id="usage3"></div><p id="fs"></p><h2 id="ft"></h2></div><div class="ttabs" id="ttabs"></div><div class="fbody" id="fbody"></div></div>
+ <div class="fpage" id="fpage"><div class="fhead"><button class="back" id="back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="usage" id="usage3"></div><p id="fs"></p><h2 id="ft"></h2></div><div class="ttabs" id="ttabs"></div><div class="vrow" id="vrow"></div><div class="fbody" id="fbody"></div></div>
  <button class="fab" id="addlink">＋ Add a link</button>
  <div class="apage" id="apage"><div class="fhead"><button class="back" id="aback"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="usage" id="usage2"></div><p id="ap1"></p><h2 id="ap2" style="font-size:38px"></h2><div class="chips" id="ap3"></div></div><div class="abody" id="abody"></div><div class="abar" id="abar"></div></div>
  <div class="viewer" id="editor"><div class="vbar"><button id="ex">Cancel</button><span id="et"></span><button class="pri" id="es">Save</button></div><textarea id="ea" spellcheck="true" autocapitalize="sentences"></textarea><div id="en"></div></div><div class="viewer" id="viewer"><div class="vbar"><button id="vx">Close</button><span id="vt"></span><button class="pri" id="vd">Download</button></div><iframe id="vf" title="Document"></iframe></div>
@@ -256,11 +259,11 @@ const SVG={code:'<path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/>',shield:'<path d="M12 3l
 const ICON={'Software Engineering':'code','Cybersecurity':'shield','IT Support':'head','Research & PhD':'flask'};
 const svg=n=>`<svg viewBox="0 0 24 24">${SVG[n]}</svg>`;
 const DEMO=new URLSearchParams(location.search).has('demo'),iso=d=>d.toLocaleDateString('en-CA'),TODAY=iso(new Date());
-let D={jobs:[],interviews:[]},F={country:'Ireland',dom:null,col:null,tab:'new',fit:{g:1,a:1,r:1},day:TODAY};
+let D={jobs:[],interviews:[]},F={country:'Ireland',dom:null,col:null,tab:'new',via:'all',fit:{g:1,a:1,r:1},day:TODAY};
 function domainOf(t,c){if(c=='Research & PhD'||c=='IT Support')return c;if(c=='Cybersecurity'){if(/application security/i.test(t))return'Application Security';if(/soc|operations|incident/i.test(t))return'Security Operations';if(/grc|compliance/i.test(t))return'GRC & Compliance';if(/cloud/i.test(t))return'Cloud & Identity Security';return'Security Engineering'}if(/devops|platform|sre/i.test(t))return'DevOps & Platform';if(/backend/i.test(t))return'Backend Engineering';if(/full/i.test(t))return'Full-Stack & Web';return'Software Engineering'}
 function demoData(){const co=['Northwind','Contoso','Fabrikam','Globex','Initech','Umbrella','Hooli','Vandelay','Stark Labs','Wayne Tech','Acme Cloud','Tyrell'];const T={'Software Engineering':['Software Engineer 2','Backend Engineer','Full-Stack Engineer','Senior Software Engineer','Platform Engineer'],'Cybersecurity':['Application Security Engineer','SOC Analyst','Cloud Security Engineer','Senior Security Engineer'],'IT Support':['Service Desk Analyst','IT Support Technician'],'Research & PhD':['Research Fellow, Networked Systems']};
  const fits=['g','a','a','r','g','a','r','a'],st=['new','new','new','applied','new','offer','new','applied','rejected','new'];let k=0,jobs=[];
- COUNTRIES.forEach((c,ci)=>{const n=[34,18,8,12,5][ci];for(let i=0;i<n;i++){const cat=CATS[(i+ci)%4],t=T[cat][Math.floor(i/4)%T[cat].length],f=/Senior/.test(t)?'r':fits[(i*3+ci)%8];jobs.push({id:'d'+k,url:'#',company:co[(i+ci*2)%12],title:t,location:c,countries:[c],category:cat,domain:domainOf(t,cat),fit:f,why:f=='g'?'Matches your experience.':f=='r'?'Senior title: long shot.':'Level not stated; read the posting.',status:st[(k++)%10]})}});
+ COUNTRIES.forEach((c,ci)=>{const n=[34,18,8,12,5][ci];for(let i=0;i<n;i++){const cat=CATS[(i+ci)%4],t=T[cat][Math.floor(i/4)%T[cat].length],f=/Senior/.test(t)?'r':fits[(i*3+ci)%8];jobs.push({id:'d'+k,inApp:k%3!=0,url:'#',company:co[(i+ci*2)%12],title:t,location:c,countries:[c],category:cat,domain:domainOf(t,cat),fit:f,why:f=='g'?'Matches your experience.':f=='r'?'Senior title: long shot.':'Level not stated; read the posting.',status:st[(k++)%10]})}});
  return{jobs,interviews:[{n:1,company:'Northwind',title:'Backend Engineer',date:TODAY,time:'14:30',kind:'video',notes:''}]}}
 /* Haptics: uses the Capacitor Haptics plugin inside the iPhone app; does nothing in a normal browser on iPhone */
 const H=(()=>{const P=()=>window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.Haptics,run=f=>{try{f()}catch(e){}},
@@ -278,6 +281,7 @@ $('go').onclick=async()=>{$('err').textContent='';try{const r=await fetch(BASE+'
 async function load(){D=await api('/api/jobs');render();loadUsage()}
 const n=(a,f)=>a.filter(f).length,cj=()=>D.jobs.filter(j=>j.countries.includes(F.country)),ord={g:0,a:1,r:2},ini=s=>(String(s).trim()[0]||'?').toUpperCase();
 const inTab=(j,t)=>t=='applied'?(j.status=='applied'||j.status=='offer'):j.status==t;
+const VIAS=[['all','All'],['app','In app'],['site','On their site']],viaOk=(j,v)=>v=='all'||(v=='app')==(j.inApp!==false);
 const TABS=[['new','Not applied'],['applied','Applied'],['rejected','Rejected'],['stats','Statistics']];
 function domFit(it){const c={g:0,a:0,r:0};it.forEach(j=>c[j.fit]++);return['g','a','r'].sort((x,y)=>c[y]-c[x]||ord[x]-ord[y])[0]}
 function render(){
@@ -301,11 +305,12 @@ function schedule(){const now=new Date(),dow=(now.getDay()+6)%7,mon=new Date(now
   else rows.push(['','<div class="tk off">Day off. No rounds on Sunday.</div>']);
   D.interviews.filter(i=>i.date==F.day).forEach(i=>rows.push([i.time,`<div class="tk iv" data-iv="${i.n}">${esc(i.company)}<small>${svgInline('phone')} ${esc(i.kind)} interview · ${esc(i.title)}</small></div>`]));
   rows.sort((a,b)=>a[0].localeCompare(b[0]));$('tl').innerHTML=rows.map(([t,h])=>`<div class="tr"><time>${t}</time>${h}</div>`).join('')}
-function folderPage(){const all=F.dom=='*',J0=cj().filter(j=>j.status!='skipped'&&(all||j.domain==F.dom)&&(!F.col||j.fit==F.col));$('fpage').classList.add('on');$('fs').textContent=`${F.country} · ${J0.length} ${J0.length==1?'job':'jobs'}`;$('ft').innerHTML=F.col?two({g:'Green applications',a:'Yellow applications',r:'Red applications'}[F.col]):two(all?'All roles':F.dom);
-  $('ttabs').innerHTML=TABS.map(([t,l])=>`<button class="ttab ${F.tab==t?'on':''}" data-t="${t}">${l}${t!='stats'?`<em>${n(J0,j=>inTab(j,t))}</em>`:''}</button>`).join('');
-  if(F.tab=='stats'){$('fbody').innerHTML=stats(J0);return}
-  const it=J0.filter(j=>inTab(j,F.tab)).sort((a,b)=>ord[a.fit]-ord[b.fit]||a.company.localeCompare(b.company));
-  $('fbody').innerHTML=it.map(j=>`<div class="jc ${j.fit}" data-id="${j.id}"><div class="ico">${esc(ini(j.company))}</div><div class="t"><b>${esc(j.company)}${j.status=='offer'?'<u>OFFER</u>':''}</b><span>${esc(j.title)} · ${esc(j.location.slice(0,28))}</span><p>${LBL[j.fit]} · ${esc(j.why)}</p></div></div>`).join('')||'<p class="note">Nothing here yet.</p>'}
+function folderPage(){const all=F.dom=='*',J0=cj().filter(j=>j.status!='skipped'&&(all||j.domain==F.dom)&&(!F.col||j.fit==F.col)),J1=J0.filter(j=>viaOk(j,F.via));$('fpage').classList.add('on');$('fs').textContent=`${F.country} · ${J0.length} ${J0.length==1?'job':'jobs'}`;$('ft').innerHTML=F.col?two({g:'Green applications',a:'Yellow applications',r:'Red applications'}[F.col]):two(all?'All roles':F.dom);
+  $('ttabs').innerHTML=TABS.map(([t,l])=>`<button class="ttab ${F.tab==t?'on':''}" data-t="${t}">${l}${t!='stats'?`<em>${n(J1,j=>inTab(j,t))}</em>`:''}</button>`).join('');
+  $('vrow').innerHTML=VIAS.map(([v,l])=>`<button class="vp ${F.via==v?'on':''}" data-v-via="${v}">${l}<em>${n(J0,j=>viaOk(j,v)&&(F.tab=='stats'||inTab(j,F.tab)))}</em></button>`).join('');
+  if(F.tab=='stats'){$('fbody').innerHTML=stats(J1);return}
+  const it=J1.filter(j=>inTab(j,F.tab)).sort((a,b)=>ord[a.fit]-ord[b.fit]||a.company.localeCompare(b.company));
+  $('fbody').innerHTML=it.map(j=>`<div class="jc ${j.fit}" data-id="${j.id}"><div class="ico">${esc(ini(j.company))}</div><div class="t"><b>${esc(j.company)}${j.status=='offer'?'<u>OFFER</u>':''}</b><span>${esc(j.title)} · ${esc(j.location.slice(0,28))}</span><p>${j.inApp===false?'<b class="ext">Apply on their site</b> · ':''}${LBL[j.fit]} · ${esc(j.why)}</p></div></div>`).join('')||'<p class="note">Nothing here yet.</p>'}
 const pct=(a,b)=>b?Math.round(a*100/b):0;
 function stats(J){const t=J.length;if(!t)return'<p class="note">No jobs here yet.</p>';const g=n(J,j=>j.fit=='g'),a=n(J,j=>j.fit=='a'),r=n(J,j=>j.fit=='r');
   const bar=s=>`<div class="sbar">${['g','a','r'].map(k=>{const v=n(s,j=>j.fit==k);return v?`<div style="flex:${v};background:${COL[k]};color:${k=='a'?'var(--ink)':'#fff'}">${pct(v,s.length)}%</div>`:''}).join('')}</div>`;
@@ -466,7 +471,7 @@ async function openReview(j){RV=j.id;$('apage').classList.add('on');
   let docs={};try{docs=DEMO?demoDocsFor(j):await api('/api/application?id='+j.id)}catch(e){}
   drawReview(J(j.id),docs)}
 function drawReview(j,docs){if(!j)return;const s=j.status;$('ap1').textContent=`${j.company} · ${j.location}`;$('ap2').innerHTML=two(j.title);
-  $('ap3').innerHTML=`<span class="chip2 ${j.fit}">${LBL[j.fit]} (estimate)</span><span class="chip2">${esc(j.domain)}</span><span class="chip2">${j.countries.map(esc).join(', ')}</span><span class="chip2">${s=='new'?'Not applied':s=='applied'?'Applied':s=='offer'?'Offer':s=='rejected'?'Rejected':s}</span>`;
+  $('ap3').innerHTML=`<span class="chip2 ${j.fit}">${LBL[j.fit]} (estimate)</span><span class="chip2">${esc(j.domain)}</span><span class="chip2">${j.countries.map(esc).join(', ')}</span>${j.inApp===false?'<span class="chip2">Not from the app</span>':''}<span class="chip2">${s=='new'?'Not applied':s=='applied'?'Applied':s=='offer'?'Offer':s=='rejected'?'Rejected':s}</span>`;
   const clean=m=>String(m).replace(/<!--[\s\S]*?-->/g,'').replace(/^#{1,3} /gm,'').replace(/\*\*(.+?)\*\*/g,'$1').replace(/^[-*] /gm,'• ').replace(/\n{3,}/g,'\n\n').trim();
   const KEY={[t1]:'cv',[t2]:'cover',[t3]:'answers'};
   const doc=(t,txt,empty)=>{const k=KEY[t];return `<div class="doc"><div class="dt">${t}<span class="st ${txt?'ok':''}">${txt?'Ready':'Not prepared yet'}</span></div>${txt?`<pre>${esc(clean(txt))}</pre><div class="dact">${k!='answers'?`<button class="cp pri" data-v="${k}">View PDF</button><button class="cp" data-dl="${k}:pdf">Download PDF</button>`:''}<button class="cp" data-edit="${k}">Edit</button><button class="cp" data-dl="${k}:txt">Download text</button><button class="cp" data-copy="${esc(t)}">Copy text</button></div>`:`<p class="empty">${empty}</p>`}</div>`};
@@ -477,7 +482,7 @@ function drawReview(j,docs){if(!j)return;const s=j.status;$('ap1').textContent=`
   else{const why=[...$('abody').querySelectorAll('.al .doc')].find(e=>/Why this fit/.test(e.textContent));const box='<div class="doc" id="postc"><div class="dt">Job description</div><p class="empty">Loading the job description…</p></div>';if(why)why.insertAdjacentHTML('afterend',box);else $('abody').querySelector('.al').insertAdjacentHTML('afterbegin',box)}
   loadPosting(j);
   const act=async p=>{await api(p,{id:j.id});await load();drawReview(J(j.id),docs)};window.__rawDocs=docs;
-  $('abar').innerHTML=`<a class="btn pri" href="${esc(j.url)}" target="_blank" rel="noopener">Open posting</a>`+(s=='new'&&docs.cv&&j.fit!='r'?'<button class="btn grn" id="rs">Submit</button>':'')+(s=='new'?'<button class="btn" id="r1">Mark applied</button>':(s=='applied'||s=='offer')?'<button class="btn grn" id="r2">I got an offer</button>':'<button class="btn" id="r3">Move back</button>')+'<button class="btn more" id="rm">···</button>';
+  $('abar').innerHTML=`<a class="btn pri" href="${esc(j.url)}" target="_blank" rel="noopener">${s=='new'&&j.inApp===false?'Apply on their site':'Open posting'}</a>`+(s=='new'&&docs.cv&&j.fit!='r'&&j.inApp!==false?'<button class="btn grn" id="rs">Submit</button>':'')+(s=='new'?'<button class="btn" id="r1">Mark applied</button>':(s=='applied'||s=='offer')?'<button class="btn grn" id="r2">I got an offer</button>':'<button class="btn" id="r3">Move back</button>')+'<button class="btn more" id="rm">···</button>';
   if($('rs'))$('rs').onclick=()=>submitAsk(j);if($('r1'))$('r1').onclick=()=>act('/api/applied');if($('r2'))$('r2').onclick=()=>act('/api/offer');if($('r3'))$('r3').onclick=()=>act('/api/undo');$('rm').onclick=()=>detail(j)}
 function keyResp(t){const L=t.split('\n').map(x=>x.trim()),H=/^(key responsibilities|responsibilities|what you.ll do|what you will do|what you.ll be doing|what you.ll own|the role|in this role|your role|the opportunity|what.s the opportunity|day.to.day|about the role|what the job involves|how you.ll make an impact|you will|duties)\b.{0,40}$/i,E=/^(what we.re looking for|what you.ll bring|requirements|qualifications|who you are|about you|you have|you are|minimum qualifications|skills|nice to have|preferred|benefits|what we offer|why join|perks|compensation|about us|who we are|equal opportunity)\b.{0,60}$/i;
   const i=L.findIndex(x=>x&&x.length<70&&H.test(x));if(i<0)return'';const out=[];for(let k=i+1;k<L.length&&out.length<14;k++){const x=L[k];if(!x){continue}if(x.length<70&&E.test(x))break;out.push(x)}return out.join('\n').slice(0,1800)}
@@ -550,9 +555,9 @@ document.addEventListener('click',e=>{const pv=e.target.closest('[data-pv]');if(
   if(e.target.closest('#vd')){if(VB)saveBlob(VB,VN);return}
   const cv=e.target.closest('[data-copyv]');if(cv){navigator.clipboard&&navigator.clipboard.writeText(cv.dataset.copyv);cv.textContent='Copied';return}
   const cp=e.target.closest('[data-copy]');if(cp){navigator.clipboard&&navigator.clipboard.writeText(window.__docs[cp.dataset.copy]||'');cp.textContent='Copied';return}
-  const t=e.target.closest('#addlink,#aback,[data-id],[data-dom],[data-col],[data-c],[data-t],[data-f],[data-iv],[data-day],#back,#todaybtn');if(!t)return;H.tick();
+  const t=e.target.closest('#addlink,#aback,[data-id],[data-dom],[data-col],[data-c],[data-t],[data-v-via],[data-f],[data-iv],[data-day],#back,#todaybtn');if(!t)return;H.tick();
   if(t.id=='addlink'){linkForm()}else if(t.id=='aback'){$('apage').classList.remove('on');RV=null}else if(t.id=='back'){F.dom=null;F.col=null;F.tab='new';$('fpage').classList.remove('on');render()}else if(t.id=='todaybtn'){F.day=TODAY;render()}
-  else if(t.dataset.id)openReview(J(t.dataset.id));else if(t.dataset.col){F.col=t.dataset.col;F.dom='*';F.tab='new';render()}else if(t.dataset.dom){F.dom=t.dataset.dom;F.tab='new';render()}else if(t.dataset.c){F.country=t.dataset.c;render()}else if(t.dataset.t){F.tab=t.dataset.t;render()}
+  else if(t.dataset.id)openReview(J(t.dataset.id));else if(t.dataset.col){F.col=t.dataset.col;F.dom='*';F.tab='new';render()}else if(t.dataset.dom){F.dom=t.dataset.dom;F.tab='new';render()}else if(t.dataset.c){F.country=t.dataset.c;render()}else if(t.dataset.t){F.tab=t.dataset.t;render()}else if(t.dataset.vVia){F.via=t.dataset.vVia;render()}
   else if(t.dataset.day){F.day=t.dataset.day;render()}else if(t.dataset.f){F.fit[t.dataset.f]=F.fit[t.dataset.f]?0:1;render()}
   else if(t.dataset.iv){const i=D.interviews.find(x=>x.n==t.dataset.iv);$('panel').innerHTML=`<h3>${esc(i.company)}</h3><div class="meta">${esc(i.title)}</div><div class="meta">${esc(i.date)} at ${esc(i.time)} · ${esc(i.kind)}</div><p class="why">${esc(i.notes)}</p><button class="btn" id="x1">Delete appointment</button><button class="btn" id="x2">Close</button>`;$('modal').classList.add('on');$('x2').onclick=close;$('x1').onclick=async()=>{await api('/api/interview/delete',{n:i.n});close();DEMO?render():load()}}});
 $('modal').onclick=e=>{if(e.target==$('modal'))close()};
@@ -567,7 +572,7 @@ if(DEMO){$('demo').style.display='block';D=demoData();render()}else if(!localSto
  .scr{padding-left:max(0px,calc((100vw - 1180px)/2));padding-right:max(0px,calc((100vw - 1180px)/2))}
  .hs{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));overflow:visible;scroll-snap-type:none;gap:18px}.rc{flex:none;width:auto}
  .cstrip{flex-wrap:wrap}.week{max-width:560px}.tl{max-width:900px}
- .fpage>.fhead,.fpage>.ttabs,.fpage>.fbody{width:min(1000px,100%);margin-left:auto;margin-right:auto}
+ .fpage>.fhead,.fpage>.ttabs,.fpage>.vrow,.fpage>.fbody{width:min(1000px,100%);margin-left:auto;margin-right:auto}
  .fpage{overflow-y:auto}.fbody{overflow:visible;flex:none;min-height:60vh}
  .fhead .usage{right:max(22px,calc((100vw - 1000px)/2 + 22px))}
  .apage>.fhead{width:min(1240px,100%);margin:0 auto}.apage .fhead .usage{right:max(22px,calc((100vw - 1240px)/2 + 22px))}
