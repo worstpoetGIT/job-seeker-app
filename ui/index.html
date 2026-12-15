@@ -297,7 +297,7 @@ const svgInline=n=>`<svg viewBox="0 0 24 24" style="width:13px;height:13px;verti
 function schedule(){const now=new Date(),dow=(now.getDay()+6)%7,mon=new Date(now);mon.setDate(now.getDate()-dow);const names=['Mo','Tu','We','Th','Fr','Sa','Su'];
   $('week').innerHTML=names.map((nm,i)=>{const d=new Date(mon);d.setDate(mon.getDate()+i);const s=iso(d);return `<button class="wd ${F.day==s?'on':''} ${s==TODAY?'today':''}" data-day="${s}"><small>${nm}</small><b>${d.getDate()}</b><i></i></button>`}).join('');
   const d=new Date(F.day+'T12:00:00'),sun=d.getDay()==0,rows=[];
-  if(!sun)[['05:00','round','Pull jobs and write applications'],['08:00','review','Applications ready'],['14:00','review','Reminder: still pending'],['19:00','review','Reminder: still pending']].forEach(([t,k,x])=>rows.push([t,`<div class="tk ${k}">${x}</div>`]));
+  if(!sun)[['04:00','round','Pull jobs and write applications'],['08:00','review','Applications ready'],['14:00','review','Reminder: still pending'],['19:00','review','Reminder: still pending']].forEach(([t,k,x])=>rows.push([t,`<div class="tk ${k}">${x}</div>`]));
   else rows.push(['','<div class="tk off">Day off. No rounds on Sunday.</div>']);
   D.interviews.filter(i=>i.date==F.day).forEach(i=>rows.push([i.time,`<div class="tk iv" data-iv="${i.n}">${esc(i.company)}<small>${svgInline('phone')} ${esc(i.kind)} interview · ${esc(i.title)}</small></div>`]));
   rows.sort((a,b)=>a[0].localeCompare(b[0]));$('tl').innerHTML=rows.map(([t,h])=>`<div class="tr"><time>${t}</time>${h}</div>`).join('')}
