@@ -473,7 +473,8 @@ function todoCard(j){if(!j.actions)return'';const st=[];
 
 async function openReview(j){RV=j.id;$('apage').classList.add('on');
   let docs={};try{docs=DEMO?demoDocsFor(j):await api('/api/application?id='+j.id)}catch(e){}
-  drawReview(J(j.id),docs)}
+  drawReview(J(j.id),docs);
+  if(J(j.id)?.pending)setTimeout(async()=>{if(RV!=j.id||!$('apage').classList.contains('on'))return;try{await load()}catch(e){}if(RV==j.id&&J(j.id))openReview(J(j.id))},8000)}
 function drawReview(j,docs){if(!j)return;const s=j.status;$('ap1').textContent=`${j.company} · ${j.location}`;$('ap2').innerHTML=two(j.title);
   $('ap3').innerHTML=`<span class="chip2 ${j.fit}">${LBL[j.fit]} (estimate)</span><span class="chip2">${esc(j.domain)}</span><span class="chip2">${j.countries.map(esc).join(', ')}</span>${j.inApp===false?'<span class="chip2">Not from the app</span>':''}<span class="chip2">${s=='new'?'Not applied':s=='applied'?'Applied':s=='offer'?'Offer':s=='rejected'?'Rejected':s}</span>`;
   const clean=m=>String(m).replace(/<!--[\s\S]*?-->/g,'').replace(/^#{1,3} /gm,'').replace(/\*\*(.+?)\*\*/g,'$1').replace(/^[-*] /gm,'• ').replace(/\n{3,}/g,'\n\n').trim();
@@ -549,7 +550,7 @@ function callForm(j){$('panel').innerHTML=`<h3>I got a call</h3><div class="meta
 function shrink(file){return new Promise((ok,no)=>{const im=new Image(),u=URL.createObjectURL(file);im.onload=()=>{const m=1800,k=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',.85))};im.onerror=()=>no(new Error('image'));im.src=u})}
 function linkForm(){$('panel').innerHTML=`<h3>Add a job link</h3><div class="meta">A link someone sent you, or one you found.</div>
  <label>Link</label><input id="lu" type="url" placeholder="https://…" autocapitalize="off"><label>Post text (needed for LinkedIn)</label><textarea id="lt" rows="6" placeholder="Paste the text of the post here. I read it to see whether they want an email, a message, a comment or an application form."></textarea>
- <label>Or attach a screenshot of the post</label><input id="li" type="file" accept="image/*"><div class="shot" id="ls2"></div><p class="note">LinkedIn blocks me from opening posts, so the pasted text or a screenshot is how I read them. Other websites I can open from the link alone.</p><button class="btn pri" id="ls">Save and review</button><button class="btn" id="lc">Cancel</button><p id="le" class="note" style="color:#a3131f"></p>`;
+ <label>Or attach a screenshot of the post</label><input id="li" type="file" accept="image/*"><div class="shot" id="ls2"></div><p class="note">I read the job and write your CV and cover letter for it. LinkedIn blocks me from opening posts, so for LinkedIn paste the whole job text or attach a screenshot.</p><button class="btn pri" id="ls">Save and review</button><button class="btn" id="lc">Cancel</button><p id="le" class="note" style="color:#a3131f"></p>`;
  $('modal').classList.add('on');$('lc').onclick=close;$('ls').onclick=async()=>{$('le').textContent='';
   if(DEMO){$('le').textContent='Links are switched off in the demo.';return}
   try{let image='';const f=$('li').files[0];if(f){$('ls2').textContent='Preparing the screenshot…';image=await shrink(f)}$('ls2').textContent='Reading it…';const r=await api('/api/link',{url:$('lu').value,text:$('lt').value,image});close();await load();F.country='Shared links';render();openReview(J(r.id))}catch(e){$('le').textContent='That did not work. Check that the link starts with http.'}}}
