@@ -478,7 +478,7 @@ async function openReview(j){RV=j.id;$('apage').classList.add('on');
   if(J(j.id)?.pending)setTimeout(async()=>{if(RV!=j.id||!$('apage').classList.contains('on'))return;try{await load()}catch(e){}if(RV==j.id&&J(j.id))openReview(J(j.id))},8000)}
 // one box per question, each with its own Copy button, for pasting into a company's site
 function qaHtml(t){return '<div class="qabox">'+t.replace(/<!--[\s\S]*?-->/g,'').split(/^(?=##+ )/m).map(c=>{const i=c.indexOf('\n'),h=c.slice(0,i<0?c.length:i),b=i<0?'':c.slice(i+1).trim();
-  if(h.startsWith('### '))return `<div class="qa"><b>${esc(h.slice(4))}</b><p>${esc(b)}</p>${/^You need to answer/.test(b)?'':`<button class="cp" data-copyv="${esc(b)}">Copy</button>`}</div>`;
+  if(h.startsWith('### '))return `<div class="qa"><b>${esc(h.slice(4))}</b><p>${esc(b)}</p>${/^(You need to answer|Written when you press)/.test(b)?'':`<button class="cp" data-copyv="${esc(b)}">Copy</button>`}</div>`;
   return h.startsWith('## ')?`<div class="qh">${esc(h.slice(3))}</div>`:''}).join('')+'</div>'}
 function drawReview(j,docs){if(!j)return;const s=j.status;$('ap1').textContent=`${j.company} · ${j.location}`;$('ap2').innerHTML=two(j.title);
   $('ap3').innerHTML=`<span class="chip2 ${j.fit}">${LBL[j.fit]} (estimate)</span><span class="chip2">${esc(j.domain)}</span><span class="chip2">${j.countries.map(esc).join(', ')}</span>${j.inApp===false?'<span class="chip2">Not from the app</span>':''}<span class="chip2">${s=='new'?'Not applied':s=='applied'?'Applied':s=='offer'?'Offer':s=='rejected'?'Rejected':s}</span>`;
