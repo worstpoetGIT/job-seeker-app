@@ -211,6 +211,9 @@ html.app .scr{padding-top:14px}
 /* header controls never squash: ring and round buttons keep their size, the label stays on one line */
 .usage .ring,.avatar{flex:0 0 auto!important}.avatar{width:46px!important;height:46px!important;padding:0!important;border-radius:50%!important;display:grid;place-items:center;margin-right:0!important}
 .usage .rtx{white-space:nowrap}.bar .rbox{min-width:0;gap:10px}
+/* room between a document window and its buttons; the job description scrolls inside one window like the CV */
+.doc .dact{margin-top:14px!important}
+.abody .doc pre.jd{max-height:240px;overflow-y:auto;-webkit-overflow-scrolling:touch}.doc pre.jd b{font-weight:700;color:#fff}
 html.app #a2hs{display:none!important}
 /* Dynamic Island: everything starts below the safe area (same approach as dollar-q / yum-yum) */
 html.app{--st:calc(max(50px,env(safe-area-inset-top,0px)) + 10px)}
@@ -491,7 +494,7 @@ async function loadPosting(j){const el=$('postc');if(!el)return;let t=null;
   try{t=DEMO?'About the role\n\nThis is a made-up posting for the demo. In the real app, the full text of the job ad appears here, the same as on the company website: what the company does, what the job involves, what they ask for and what they offer.\n\nWhat you will do\n• Build and run services used by thousands of people\n• Work with a small team on a real product\n\nWhat we are looking for\n• Experience with Python or Node.js\n• Good habits with testing and code review':(await api('/api/posting?id='+j.id)).text}catch(e){}
   if(RV!=j.id||!$('postc'))return;
   window.__resp=t?keyResp(t):'';window.__postFor=j.id;
-  $('postc').innerHTML=`<div class="dt">Job description<span class="st ok">Read this before you send</span></div>`+(t?(window.__resp?`<div class="meta" style="margin:6px 0 2px;color:#fff;font-weight:700">Key responsibilities</div><pre style="font-size:14px;line-height:1.5;max-height:none;overflow:visible;background:rgba(255,255,255,.07);border-radius:14px;padding:12px">${esc(window.__resp)}</pre><div class="meta" style="margin:14px 0 2px;color:#fff;font-weight:700">Full description</div>`:'')+`<pre style="font-size:13.5px;line-height:1.5;max-height:none;overflow:visible">${esc(t)}</pre>`:`<p class="empty">I could not read this posting from here. Tap “Open posting” to read it on the company site.</p>`)}
+  $('postc').innerHTML=`<div class="dt">Job description<span class="st ok">Read this before you send</span></div>`+(t?`<pre class="jd">${window.__resp?`<b>Key responsibilities</b>\n${esc(window.__resp)}\n\n<b>Full description</b>\n`:''}${esc(t)}</pre>`:`<p class="empty">I could not read this posting from here. Tap “Open posting” to read it on the company site.</p>`)}
 
 function submitAsk(j){H&&H.light&&H.light();$('panel').innerHTML=`<h3>Send this application?</h3><div class="meta">${esc(j.company)} · ${esc(j.title)}</div>${window.__postFor==j.id&&window.__resp?`<div class="meta" style="margin-top:10px;color:#fff;font-weight:700">Key responsibilities</div><pre style="font-size:13px;line-height:1.45;max-height:30vh;overflow:auto;white-space:pre-wrap">${esc(window.__resp)}</pre>`:'<div class="meta" style="margin-top:8px">Read the job description on the page behind this first.</div>'}<p class="why">I will open the company's form, fill it in with the CV, cover letter and answers on this page, and send it. This cannot be undone. If the form asks something I cannot answer from your details, I will stop and ask you first.</p>
  <button class="btn grn" id="sy">Send application</button><button class="btn" id="sp">Check the form first (sends nothing)</button><button class="btn" id="sc">Cancel</button>`;$('modal').classList.add('on');
